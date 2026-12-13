@@ -553,6 +553,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1762330089031518601, guid: 662ed2ad6202672488ee01263400f130, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c61346c1bf2cdc14783c1734329a347c, type: 2}
     - target: {fileID: 6852967184384513163, guid: 662ed2ad6202672488ee01263400f130, type: 3}
       propertyPath: m_Name
       value: FX_SparksBurst
@@ -654,6 +658,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8440395413233963384, guid: 513dac91416f8144eada806f46ceba9f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c61346c1bf2cdc14783c1734329a347c, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
