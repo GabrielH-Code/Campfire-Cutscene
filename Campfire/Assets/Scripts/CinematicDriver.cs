@@ -2,10 +2,10 @@ using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Playables;
-using UnityEngine.Rendering;
 
 // Drives everything that should follow the Timeline time exactly:
-// dolly/crane movement, moonlight, warm/cold grading, ambient light and the dying fire.
+// dolly/crane movement, the crane's tilt up to the moon, the dying fire particles
+// and (through CinematicLighting) all lighting and grading.
 // Because it reads director.time, it works the same when scrubbing, playing and replaying.
 [ExecuteAlways]
 public class CinematicDriver : MonoBehaviour
@@ -21,26 +21,25 @@ public class CinematicDriver : MonoBehaviour
     public PlayableDirector director;
     public DollyMove[] dollyMoves;
 
-    [Header("Lighting over time")]
-    public Light moonLight;
-    public AnimationCurve moonIntensity = AnimationCurve.Constant(0f, 1f, 0.4f);
-    public Volume warmVolume;
-    public AnimationCurve warmWeight = AnimationCurve.Constant(0f, 1f, 0f);
-    public Volume coldVolume;
-    public AnimationCurve coldWeight = AnimationCurve.Constant(0f, 1f, 0f);
+    [Header("Lighting")]
+    [Tooltip("Lights, grading volumes and environment override; evaluated with the same time as everything else.")]
+    public CinematicLighting lighting;
 
-    [Header("Ambient light (play mode only)")]
-    public Gradient ambientSky;
-    public Gradient ambientEquator;
-    public Gradient ambientGround;
+    [Header("Crane tilt to the moon")]
+    [Tooltip("The crane camera looks at this target; it is moved from the fire up to the moon.")]
+    public Transform craneLookTarget;
+    public CinemachineSplineDolly craneDolly;
+    [Tooltip("What the crane looks at before the tilt (the fire).")]
+    public Transform craneStartTarget;
+    public float craneTiltStart = 55.5f;
+    public float craneTiltDuration = 6f;
+    [Tooltip("Degrees the moon sits above the centre of the frame at the end, so the tree tops stay in the bottom of the shot.")]
+    public float moonAboveCenter = 14f;
 
-    [Header("Fire")]
+    [Header("Fire particles")]
     public Transform fireAnchor;
     public AnimationCurve fireStrength = AnimationCurve.Constant(0f, 1f, 1f);
     public AnimationCurve smokeStrength = AnimationCurve.Constant(0f, 1f, 1f);
-    [Tooltip("Multiplies the fire light so it lights up the camp, not only Erika.")]
-    public float fireLightBoost = 5f;
-    public float fireLightRange = 18f;
 
     // Original values of each spawned fire, so the curves scale from them
     class FireState
@@ -48,10 +47,6 @@ public class CinematicDriver : MonoBehaviour
         public ParticleSystem[] systems;
         public float[] rates;
         public float[] sizes;
-        public CampfireFlicker[] flickers;
-        public float[] minIntensities;
-        public float[] maxIntensities;
-        public Light[] lights;
     }
     readonly Dictionary<GameObject, FireState> fires = new Dictionary<GameObject, FireState>();
 
@@ -59,10 +54,15 @@ public class CinematicDriver : MonoBehaviour
     {
         if (director == null)
             return;
+        Evaluate((float)director.time);
+    }
 
-        float time = (float)director.time;
-        UpdateLighting(time);
+    // Applies the state of the cinematic at the given Timeline time
+    public void Evaluate(float time)
+    {
         UpdateFire(time);
+        if (lighting != null)
+            lighting.Evaluate(time);
 
         if (dollyMoves != null)
         {
@@ -75,6 +75,26 @@ public class CinematicDriver : MonoBehaviour
             }
         }
 
+        UpdateCraneTilt(time);
+    }
+
+    // Turns the crane's view from the camp up over the tree line to the moon.
+    // The view direction is interpolated on the sphere (not the target position), eased in and out,
+    // so the turn has no sudden jumps in speed.
+    void UpdateCraneTilt(float time)
+    {
+        if (craneLookTarget == null || craneDolly == null || craneDolly.Spline == null || craneStartTarget == null)
+            return;
+        Light moon = lighting != null ? lighting.moon : null;
+        Vector3 camera = craneDolly.Spline.EvaluatePosition(craneDolly.CameraPosition);
+        Vector3 toStart = (craneStartTarget.position - camera).normalized;
+        Vector3 toMoon = moon != null ? -moon.transform.forward : Vector3.up;
+        Vector3 tiltAxis = Vector3.Cross(Vector3.up, toMoon);
+        if (tiltAxis.sqrMagnitude > 1e-6f)
+            toMoon = Quaternion.AngleAxis(moonAboveCenter, tiltAxis.normalized) * toMoon;
+        float progress = craneTiltDuration > 0f ? Mathf.Clamp01((time - craneTiltStart) / craneTiltDuration) : 1f;
+        Vector3 direction = Vector3.Slerp(toStart, toMoon, Mathf.SmoothStep(0f, 1f, progress));
+        craneLookTarget.position = camera + direction * 30f;
     }
 
     void UpdateFire(float time)
@@ -100,12 +120,6 @@ public class CinematicDriver : MonoBehaviour
                 ParticleSystem.MainModule main = system.main;
                 main.startSizeMultiplier = state.sizes[i] * (isSmoke ? 1f : Mathf.Lerp(0.35f, 1f, flames));
             }
-            for (int i = 0; i < state.flickers.Length; i++)
-            {
-                if (state.flickers[i] == null) continue;
-                state.flickers[i].minIntensity = state.minIntensities[i] * flames * fireLightBoost;
-                state.flickers[i].maxIntensity = state.maxIntensities[i] * flames * fireLightBoost;
-            }
         }
     }
 
@@ -122,37 +136,7 @@ public class CinematicDriver : MonoBehaviour
             state.rates[i] = state.systems[i].emission.rateOverTimeMultiplier;
             state.sizes[i] = state.systems[i].main.startSizeMultiplier;
         }
-        state.flickers = fire.GetComponentsInChildren<CampfireFlicker>(true);
-        state.minIntensities = new float[state.flickers.Length];
-        state.maxIntensities = new float[state.flickers.Length];
-        for (int i = 0; i < state.flickers.Length; i++)
-        {
-            state.minIntensities[i] = state.flickers[i].minIntensity;
-            state.maxIntensities[i] = state.flickers[i].maxIntensity;
-        }
-        state.lights = fire.GetComponentsInChildren<Light>(true);
-        foreach (Light light in state.lights)
-            light.range = fireLightRange;
         fires[fire] = state;
         return state;
-    }
-
-    void UpdateLighting(float time)
-    {
-        if (moonLight != null)
-            moonLight.intensity = moonIntensity.Evaluate(time);
-        if (warmVolume != null)
-            warmVolume.weight = warmWeight.Evaluate(time);
-        if (coldVolume != null)
-            coldVolume.weight = coldWeight.Evaluate(time);
-
-        // Ambient light follows the story; only in play mode so the environment scene is never changed while editing
-        if (!Application.isPlaying || ambientSky == null)
-            return;
-        float progress = director.duration > 0 ? time / (float)director.duration : 0f;
-        RenderSettings.ambientMode = AmbientMode.Trilight;
-        RenderSettings.ambientSkyColor = ambientSky.Evaluate(progress);
-        RenderSettings.ambientEquatorColor = ambientEquator.Evaluate(progress);
-        RenderSettings.ambientGroundColor = ambientGround.Evaluate(progress);
     }
 }
