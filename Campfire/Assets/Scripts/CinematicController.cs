@@ -1,0 +1,249 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.Playables;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+// Runs the cinematic in the build: loads the environment scene, shows the title screen,
+// plays the Timeline with fades, handles pause (Esc), sound toggle (M) and the end screen.
+public class CinematicController : MonoBehaviour
+{
+    enum State { Loading, Title, Playing, Paused, End }
+
+    public PlayableDirector director;
+    public string environmentScene = "Campfire";
+
+    [Header("Screens")]
+    public CanvasGroup titleScreen;
+    public CanvasGroup pauseScreen;
+    public CanvasGroup endScreen;
+    public GameObject titleFirst;
+    public GameObject pauseFirst;
+    public GameObject endFirst;
+
+    [Header("Overlays")]
+    public Image fade;
+    public CanvasGroup controlsHint;
+    public Text toast;
+    public List<Text> soundLabels = new List<Text>();
+
+    [Header("Menu blur")]
+    public Volume menuBlur;
+    public float focusPullTime = 1.5f;
+
+    [Header("Timing")]
+    public float fadeInTime = 2f;
+    public float fadeOutTime = 3f;
+    public float screenFadeTime = 0.6f;
+
+    const string MutedKey = "LastLight.Muted";
+    State state = State.Loading;
+    float toastTimer;
+    float stateTime;
+
+    IEnumerator Start()
+    {
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+        director.stopped += OnCinematicFinished;
+        director.Stop();
+        SetAlpha(fade, 1f);
+        HideAll();
+        ApplySound(PlayerPrefs.GetInt(MutedKey, 0) == 1, false);
+
+        Scene environment = SceneManager.GetSceneByName(environmentScene);
+        if (!environment.isLoaded)
+        {
+            yield return SceneManager.LoadSceneAsync(environmentScene, LoadSceneMode.Additive);
+            environment = SceneManager.GetSceneByName(environmentScene);
+        }
+        // Lighting, fog and skybox come from the active scene
+        SceneManager.SetActiveScene(environment);
+
+        ShowTitle();
+    }
+
+    void Update()
+    {
+        stateTime += Time.unscaledDeltaTime;
+        Keyboard keyboard = Keyboard.current;
+
+        if (keyboard != null && keyboard.mKey.wasPressedThisFrame)
+            ToggleSound();
+        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+        {
+            if (state == State.Playing) Pause();
+            else if (state == State.Paused) Resume();
+        }
+
+        switch (state)
+        {
+            case State.Title:
+                SetAlpha(fade, 1f - Mathf.Clamp01(stateTime / 1.5f));
+                FadeScreen(titleScreen, true);
+                if (controlsHint != null)
+                    controlsHint.alpha = Mathf.MoveTowards(controlsHint.alpha, 1f, Time.unscaledDeltaTime / screenFadeTime);
+                break;
+            case State.Playing:
+                float time = (float)director.time;
+                float fadeIn = 1f - Mathf.Clamp01(time / fadeInTime);
+                float fadeOut = Mathf.Clamp01((time - ((float)director.duration - fadeOutTime)) / fadeOutTime);
+                SetAlpha(fade, Mathf.Max(fadeIn, fadeOut));
+                FadeScreen(titleScreen, false);
+                FadeScreen(endScreen, false);
+                if (controlsHint != null)
+                    controlsHint.alpha = Mathf.Min(controlsHint.alpha, Mathf.Clamp01(1f - (stateTime - 4f) / 1f));
+                break;
+            case State.Paused:
+                FadeScreen(pauseScreen, true);
+                break;
+            case State.End:
+                FadeScreen(endScreen, true);
+                break;
+        }
+        if (state != State.Paused)
+            FadeScreen(pauseScreen, false);
+        if (state != State.Playing && state != State.Title && controlsHint != null)
+            controlsHint.alpha = 0f;
+
+        // Background stays out of focus on the menus and pulls into focus when the cinematic starts
+        if (menuBlur != null)
+        {
+            float target = state == State.Playing ? 0f : 1f;
+            menuBlur.weight = Mathf.MoveTowards(menuBlur.weight, target, Time.unscaledDeltaTime / focusPullTime);
+        }
+
+        if (toast != null)
+        {
+            toastTimer -= Time.unscaledDeltaTime;
+            Color c = toast.color;
+            c.a = Mathf.Clamp01(toastTimer);
+            toast.color = c;
+        }
+    }
+
+    // ---------- Menu actions (wired to buttons) ----------
+
+    public void Begin()
+    {
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
+        director.time = 0;
+        director.Play();
+        EnterState(State.Playing, null);
+    }
+
+    public void Resume()
+    {
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
+        director.Resume();
+        EnterState(State.Playing, null);
+    }
+
+    public void Restart()
+    {
+        director.Stop();
+        Begin();
+    }
+
+    public void ReturnToTitle()
+    {
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
+        director.Stop();
+        ShowTitle();
+    }
+
+    public void ToggleSound()
+    {
+        ApplySound(AudioListener.volume > 0f, true);
+    }
+
+    public void Quit()
+    {
+        Application.Quit();
+    }
+
+    // ---------- Internals ----------
+
+    void ShowTitle()
+    {
+        director.time = 0;
+        director.Evaluate();
+        EnterState(State.Title, titleFirst);
+    }
+
+    void Pause()
+    {
+        director.Pause();
+        Time.timeScale = 0f;
+        AudioListener.pause = true;
+        EnterState(State.Paused, pauseFirst);
+    }
+
+    void OnCinematicFinished(PlayableDirector finished)
+    {
+        if (state != State.Playing)
+            return;
+        SetAlpha(fade, 1f);
+        EnterState(State.End, endFirst);
+    }
+
+    void EnterState(State next, GameObject firstSelected)
+    {
+        state = next;
+        stateTime = 0f;
+        if (EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(firstSelected);
+    }
+
+    void ApplySound(bool muted, bool showToast)
+    {
+        AudioListener.volume = muted ? 0f : 1f;
+        PlayerPrefs.SetInt(MutedKey, muted ? 1 : 0);
+        foreach (Text label in soundLabels)
+            if (label != null) label.text = muted ? "SOUND: OFF" : "SOUND: ON";
+        if (showToast && toast != null)
+        {
+            toast.text = muted ? "SOUND OFF" : "SOUND ON";
+            toastTimer = 1.8f;
+        }
+    }
+
+    void HideAll()
+    {
+        foreach (CanvasGroup group in new[] { titleScreen, pauseScreen, endScreen })
+            if (group != null) { group.alpha = 0f; group.interactable = false; group.blocksRaycasts = false; }
+    }
+
+    void FadeScreen(CanvasGroup group, bool visible)
+    {
+        if (group == null)
+            return;
+        float step = Time.unscaledDeltaTime / screenFadeTime;
+        group.alpha = Mathf.MoveTowards(group.alpha, visible ? 1f : 0f, step);
+        group.interactable = visible;
+        group.blocksRaycasts = visible;
+    }
+
+    static void SetAlpha(Graphic graphic, float alpha)
+    {
+        if (graphic == null)
+            return;
+        Color color = graphic.color;
+        color.a = alpha;
+        graphic.color = color;
+    }
+
+    void OnDestroy()
+    {
+        if (director != null)
+            director.stopped -= OnCinematicFinished;
+        Time.timeScale = 1f;
+    }
+}
