@@ -53,6 +53,8 @@ public class CinematicController : MonoBehaviour
         director.Stop();
         SetAlpha(fade, 1f);
         HideAll();
+        if (menuBlur != null)
+            menuBlur.weight = 1f; // stays 0 in the editor so the scene can be judged sharp
         ApplySound(PlayerPrefs.GetInt(MutedKey, 0) == 1, false);
 
         Scene environment = SceneManager.GetSceneByName(environmentScene);

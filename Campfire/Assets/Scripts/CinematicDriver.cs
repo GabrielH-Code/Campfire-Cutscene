@@ -5,7 +5,7 @@ using UnityEngine.Playables;
 using UnityEngine.Rendering;
 
 // Drives everything that should follow the Timeline time exactly:
-// dolly/crane movement, warm/cold post-processing blend, the moonlight and the dying fire.
+// dolly/crane movement, moonlight, warm/cold grading, ambient light and the dying fire.
 // Because it reads director.time, it works the same when scrubbing, playing and replaying.
 [ExecuteAlways]
 public class CinematicDriver : MonoBehaviour
@@ -21,20 +21,26 @@ public class CinematicDriver : MonoBehaviour
     public PlayableDirector director;
     public DollyMove[] dollyMoves;
 
-    [Header("Post Processing")]
+    [Header("Lighting over time")]
+    public Light moonLight;
+    public AnimationCurve moonIntensity = AnimationCurve.Constant(0f, 1f, 0.4f);
     public Volume warmVolume;
     public AnimationCurve warmWeight = AnimationCurve.Constant(0f, 1f, 0f);
     public Volume coldVolume;
     public AnimationCurve coldWeight = AnimationCurve.Constant(0f, 1f, 0f);
 
-    [Header("Moonlight")]
-    public Light moonLight;
-    public AnimationCurve moonIntensity = AnimationCurve.Constant(0f, 1f, 0f);
+    [Header("Ambient light (play mode only)")]
+    public Gradient ambientSky;
+    public Gradient ambientEquator;
+    public Gradient ambientGround;
 
     [Header("Fire")]
     public Transform fireAnchor;
     public AnimationCurve fireStrength = AnimationCurve.Constant(0f, 1f, 1f);
     public AnimationCurve smokeStrength = AnimationCurve.Constant(0f, 1f, 1f);
+    [Tooltip("Multiplies the fire light so it lights up the camp, not only Erika.")]
+    public float fireLightBoost = 5f;
+    public float fireLightRange = 18f;
 
     // Original values of each spawned fire, so the curves scale from them
     class FireState
@@ -45,6 +51,7 @@ public class CinematicDriver : MonoBehaviour
         public CampfireFlicker[] flickers;
         public float[] minIntensities;
         public float[] maxIntensities;
+        public Light[] lights;
     }
     readonly Dictionary<GameObject, FireState> fires = new Dictionary<GameObject, FireState>();
 
@@ -54,6 +61,7 @@ public class CinematicDriver : MonoBehaviour
             return;
 
         float time = (float)director.time;
+        UpdateLighting(time);
         UpdateFire(time);
 
         if (dollyMoves != null)
@@ -67,12 +75,6 @@ public class CinematicDriver : MonoBehaviour
             }
         }
 
-        if (warmVolume != null)
-            warmVolume.weight = warmWeight.Evaluate(time);
-        if (coldVolume != null)
-            coldVolume.weight = coldWeight.Evaluate(time);
-        if (moonLight != null)
-            moonLight.intensity = moonIntensity.Evaluate(time);
     }
 
     void UpdateFire(float time)
@@ -101,8 +103,8 @@ public class CinematicDriver : MonoBehaviour
             for (int i = 0; i < state.flickers.Length; i++)
             {
                 if (state.flickers[i] == null) continue;
-                state.flickers[i].minIntensity = state.minIntensities[i] * flames;
-                state.flickers[i].maxIntensity = state.maxIntensities[i] * flames;
+                state.flickers[i].minIntensity = state.minIntensities[i] * flames * fireLightBoost;
+                state.flickers[i].maxIntensity = state.maxIntensities[i] * flames * fireLightBoost;
             }
         }
     }
@@ -128,7 +130,29 @@ public class CinematicDriver : MonoBehaviour
             state.minIntensities[i] = state.flickers[i].minIntensity;
             state.maxIntensities[i] = state.flickers[i].maxIntensity;
         }
+        state.lights = fire.GetComponentsInChildren<Light>(true);
+        foreach (Light light in state.lights)
+            light.range = fireLightRange;
         fires[fire] = state;
         return state;
+    }
+
+    void UpdateLighting(float time)
+    {
+        if (moonLight != null)
+            moonLight.intensity = moonIntensity.Evaluate(time);
+        if (warmVolume != null)
+            warmVolume.weight = warmWeight.Evaluate(time);
+        if (coldVolume != null)
+            coldVolume.weight = coldWeight.Evaluate(time);
+
+        // Ambient light follows the story; only in play mode so the environment scene is never changed while editing
+        if (!Application.isPlaying || ambientSky == null)
+            return;
+        float progress = director.duration > 0 ? time / (float)director.duration : 0f;
+        RenderSettings.ambientMode = AmbientMode.Trilight;
+        RenderSettings.ambientSkyColor = ambientSky.Evaluate(progress);
+        RenderSettings.ambientEquatorColor = ambientEquator.Evaluate(progress);
+        RenderSettings.ambientGroundColor = ambientGround.Evaluate(progress);
     }
 }
