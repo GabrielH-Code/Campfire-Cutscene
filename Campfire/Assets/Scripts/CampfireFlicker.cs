@@ -2,19 +2,19 @@ using UnityEngine;
 
 public class CampfireFlicker : MonoBehaviour
 {
-    [Header("Licht-Referenz")]
-    [Tooltip("Falls leer, wird automatisch das Light auf diesem GameObject gesucht.")]
+    [Header("Light Reference")]
+    [Tooltip("If left empty, automatically searches for a Light component on this GameObject.")]
     public Light fireLight;
 
-    [Header("Intensität (Helligkeit)")]
+    [Header("Intensity (Brightness)")]
     public float minIntensity = 1.5f;
     public float maxIntensity = 3.0f;
 
-    [Header("Geschwindigkeit & Bewegung")]
-    [Tooltip("Wie schnell das Feuer flackert.")]
+    [Header("Speed & Movement")]
+    [Tooltip("How fast the fire flickers.")]
     public float flickerSpeed = 6.0f;
 
-    [Tooltip("Wie stark sich die Lichtquelle leicht hin und her bewegt (0 = keine Bewegung).")]
+    [Tooltip("How much the light source subtly moves back and forth (0 = no movement).")]
     public float positionJitter = 0.05f;
 
     private float randomOffset;
@@ -27,7 +27,7 @@ public class CampfireFlicker : MonoBehaviour
             fireLight = GetComponent<Light>();
         }
 
-        
+        // Generate random starting offset for Perlin noise and store initial position
         randomOffset = Random.Range(0f, 100f);
         initialPosition = transform.localPosition;
     }
@@ -38,9 +38,7 @@ public class CampfireFlicker : MonoBehaviour
 
         float noise = Mathf.PerlinNoise(randomOffset, Time.time * flickerSpeed);
 
-        // Helligkeit weich anpassen
+        // Smoothly adjust light intensity
         fireLight.intensity = Mathf.Lerp(minIntensity, maxIntensity, noise);
-
-      
     }
 }
