@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3586503172509825610}
   - component: {fileID: 5185847765560452598}
   - component: {fileID: 5961825911883370868}
+  - component: {fileID: 8774527654589426667}
   m_Layer: 0
   m_Name: FCP_RockCluster_Type1_Color1
   m_TagString: Untagged
@@ -113,3 +114,23 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 5707585779286271622, guid: e912e546b7582ea4e9b50fc2dafef9d6, type: 3}
+--- !u!205 &8774527654589426667
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5615830467188073684}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: -0.09489536, y: 2.2402146, z: -0.4521103}
+  m_Size: 12.277325
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 5185847765560452598}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0

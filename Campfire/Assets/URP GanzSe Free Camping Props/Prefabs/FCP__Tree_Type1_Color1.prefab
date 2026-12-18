@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1805030445300676489}
   - component: {fileID: 7638048265306355715}
   - component: {fileID: -2130245261427463406}
+  - component: {fileID: 296120845109665145}
   m_Layer: 0
   m_Name: FCP__Tree_Type1_Color1
   m_TagString: Untagged
@@ -113,3 +114,23 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -6831203800605888285, guid: 2bb56834cfe7c034c9f64fd80f14f6a5, type: 3}
+--- !u!205 &296120845109665145
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8253289593579050421}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0.20877457, y: 4.420957, z: 0.5131109}
+  m_Size: 9.021012
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 7638048265306355715}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0

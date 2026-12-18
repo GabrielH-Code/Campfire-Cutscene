@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6213659915310508406}
   - component: {fileID: 2697063397933785719}
   - component: {fileID: -1454967826640441270}
+  - component: {fileID: 898839826545712470}
   m_Layer: 0
   m_Name: FCP_GrassCluster_Type1_Color1
   m_TagString: Untagged
@@ -113,3 +114,23 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1068879903356868388, guid: 59f4f7ca5e1b9b044bc31cd0e8c57605, type: 3}
+--- !u!205 &898839826545712470
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7921314070044234061}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: -0.0066129565, y: 0.3128197, z: -0.03438443}
+  m_Size: 1.1820778
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 2697063397933785719}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0

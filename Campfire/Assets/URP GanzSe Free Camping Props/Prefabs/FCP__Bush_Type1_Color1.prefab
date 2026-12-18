@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4889901226155836475}
   - component: {fileID: 3968054529567583071}
   - component: {fileID: -5251819204939246779}
+  - component: {fileID: 2365136109910908527}
   m_Layer: 0
   m_Name: FCP__Bush_Type1_Color1
   m_TagString: Untagged
@@ -113,3 +114,23 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2043790869927639043, guid: 4bf147518b356da4a9120d5cb9585e1d, type: 3}
+--- !u!205 &2365136109910908527
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2410244591359242206}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0.00041663647, y: 0.7225911, z: 0.025794446}
+  m_Size: 1.6480355
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 3968054529567583071}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
