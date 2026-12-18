@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -39,11 +40,20 @@ public class CinematicController : MonoBehaviour
     public float fadeInTime = 2f;
     public float fadeOutTime = 3f;
     public float screenFadeTime = 0.6f;
+    [Tooltip("Seconds the screen stays black after the film before the end screen appears.")]
+    public float endBlackHold = 2f;
 
     const string MutedKey = "LastLight.Muted";
     State state = State.Loading;
     float toastTimer;
     float stateTime;
+
+    // Start poses of the animated characters. Their animation tracks start from the
+    // character's current position, so it is reset before every playback.
+    readonly List<Transform> animatedRoots = new List<Transform>();
+    readonly List<Vector3> startPositions = new List<Vector3>();
+    readonly List<Quaternion> startRotations = new List<Quaternion>();
+    readonly List<CinemachineVirtualCameraBase> cameras = new List<CinemachineVirtualCameraBase>();
 
     IEnumerator Start()
     {
@@ -51,6 +61,7 @@ public class CinematicController : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         director.stopped += OnCinematicFinished;
         director.Stop();
+        StoreStartPoses();
         SetAlpha(fade, 1f);
         HideAll();
         if (menuBlur != null)
@@ -104,7 +115,7 @@ public class CinematicController : MonoBehaviour
                 FadeScreen(pauseScreen, true);
                 break;
             case State.End:
-                FadeScreen(endScreen, true);
+                FadeScreen(endScreen, stateTime >= endBlackHold);
                 break;
         }
         if (state != State.Paused)
@@ -134,6 +145,8 @@ public class CinematicController : MonoBehaviour
     {
         Time.timeScale = 1f;
         AudioListener.pause = false;
+        director.Stop();
+        RestoreStartPoses();
         director.time = 0;
         director.Play();
         EnterState(State.Playing, null);
@@ -173,8 +186,39 @@ public class CinematicController : MonoBehaviour
 
     // ---------- Internals ----------
 
+    void StoreStartPoses()
+    {
+        foreach (PlayableBinding binding in director.playableAsset.outputs)
+        {
+            Animator animator = director.GetGenericBinding(binding.sourceObject) as Animator;
+            if (animator == null || animatedRoots.Contains(animator.transform))
+                continue;
+            animatedRoots.Add(animator.transform);
+            startPositions.Add(animator.transform.position);
+            startRotations.Add(animator.transform.rotation);
+        }
+
+        foreach (GameObject root in gameObject.scene.GetRootGameObjects())
+            cameras.AddRange(root.GetComponentsInChildren<CinemachineVirtualCameraBase>(true));
+    }
+
+    void RestoreStartPoses()
+    {
+        for (int i = 0; i < animatedRoots.Count; i++)
+            animatedRoots[i].SetPositionAndRotation(startPositions[i], startRotations[i]);
+
+        // The cameras still remember where Erika was at the end; forget it so they cut instead of
+        // swinging (damping) to her start position.
+        foreach (CinemachineVirtualCameraBase cam in cameras)
+        {
+            if (cam != null)
+                cam.PreviousStateIsValid = false;
+        }
+    }
+
     void ShowTitle()
     {
+        RestoreStartPoses();
         director.time = 0;
         director.Evaluate();
         EnterState(State.Title, titleFirst);

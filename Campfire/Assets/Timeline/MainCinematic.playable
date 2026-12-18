@@ -277,7 +277,7 @@ MonoBehaviour:
     m_Start: 51.288095238095224
     m_ClipIn: 0
     m_Asset: {fileID: -7410934567050232383}
-    m_Duration: 12
+    m_Duration: 20.211904761904776
     m_TimeScale: 1
     m_ParentTrack: {fileID: -7533325472839334875}
     m_EaseInDuration: 0
@@ -1183,7 +1183,7 @@ MonoBehaviour:
     m_Start: 51.5
     m_ClipIn: 0
     m_Asset: {fileID: -1270428675504282090}
-    m_Duration: 11.788093566894531
+    m_Duration: 20
     m_TimeScale: 1
     m_ParentTrack: {fileID: -7246287033919274788}
     m_EaseInDuration: 0
@@ -1407,7 +1407,7 @@ MonoBehaviour:
     m_Start: 21
     m_ClipIn: 0
     m_Asset: {fileID: 6050600055010598573}
-    m_Duration: 42.28809356689453
+    m_Duration: 50.5
     m_TimeScale: 1
     m_ParentTrack: {fileID: -4680658672187650401}
     m_EaseInDuration: 0
@@ -1473,10 +1473,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: FX_Fire
   - m_Version: 1
-    m_Start: 44
+    m_Start: 54.125
     m_ClipIn: 0
     m_Asset: {fileID: 7963684067958843227}
-    m_Duration: 19.28809356689453
+    m_Duration: 17.375
     m_TimeScale: 1
     m_ParentTrack: {fileID: -4680658672187650401}
     m_EaseInDuration: 0
@@ -1622,7 +1622,7 @@ MonoBehaviour:
     m_Start: 32.021427154541016
     m_ClipIn: 0
     m_Asset: {fileID: 5383565186181921353}
-    m_Duration: 31.266668083552986
+    m_Duration: 39.478572845458984
     m_TimeScale: 1
     m_ParentTrack: {fileID: -3143766011397699228}
     m_EaseInDuration: 0
@@ -1902,7 +1902,7 @@ MonoBehaviour:
     m_Start: 42.521427154541016
     m_ClipIn: 0
     m_Asset: {fileID: 8459029103985462060}
-    m_Duration: 20.766668083552986
+    m_Duration: 28.978572845458984
     m_TimeScale: 1
     m_ParentTrack: {fileID: 3893372206891375044}
     m_EaseInDuration: 0
@@ -2158,10 +2158,10 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 37
+    m_Start: 48
     m_ClipIn: 0
     m_Asset: {fileID: 3631841968486524477}
-    m_Duration: 26.28809356689453
+    m_Duration: 23.5
     m_TimeScale: 1
     m_ParentTrack: {fileID: 6487389949035307334}
     m_EaseInDuration: 0
@@ -2253,7 +2253,7 @@ MonoBehaviour:
     m_Start: 6
     m_ClipIn: 0
     m_Asset: {fileID: -1719864576958190921}
-    m_Duration: 57.28809356689453
+    m_Duration: 65.5
     m_TimeScale: 1
     m_ParentTrack: {fileID: 6881828085708789725}
     m_EaseInDuration: 0
