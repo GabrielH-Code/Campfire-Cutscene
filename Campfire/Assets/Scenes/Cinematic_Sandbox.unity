@@ -3716,7 +3716,7 @@ Transform:
   m_GameObject: {fileID: 160681111}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 173.39038, y: 0.75, z: 265.93222}
+  m_LocalPosition: {x: 173.9488, y: 0.75, z: 266.28772}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4142,6 +4142,17 @@ MonoBehaviour:
   - {fileID: 2074687595}
   menuBlur: {fileID: 1501451367}
   focusPullTime: 1.5
+  titleLoops:
+  - {fileID: 8300000, guid: 8d563225923a8e44382901a21a86a670, type: 3}
+  - {fileID: 8300000, guid: a2a1700a7e82ced4c860280228b40f90, type: 3}
+  titleVolumes:
+  - 0.5
+  - 0.12
+  endLoops:
+  - {fileID: 8300000, guid: 1f423505592ea734dbef588471e028be, type: 3}
+  endVolumes:
+  - 0.5
+  menuSoundFade: 1.5
   fadeInTime: 2
   fadeOutTime: 3
   screenFadeTime: 0.6
@@ -4247,8 +4258,8 @@ GameObject:
   m_Component:
   - component: {fileID: 237686798}
   - component: {fileID: 237686801}
-  - component: {fileID: 237686800}
   - component: {fileID: 237686799}
+  - component: {fileID: 237686800}
   m_Layer: 0
   m_Name: CM_01_Dolly
   m_TagString: Untagged
@@ -8580,6 +8591,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FX_Fireflies
       objectReference: {fileID: 0}
+    - target: {fileID: 6607074862780725419, guid: 3ff8c357bcc4eed4a88b4b639b20515a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7830396532290100444, guid: 3ff8c357bcc4eed4a88b4b639b20515a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 172.39818
@@ -11098,7 +11113,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 477989052}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.02041023, y: -0.8074808, z: 0.027987001, w: 0.588876}
+  m_LocalRotation: {x: 0.020410258, y: -0.8074808, z: 0.027987005, w: 0.588876}
   m_LocalPosition: {x: 186.6008, y: 1.4, z: 254.38905}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -14392,7 +14407,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 48
+      time: 54
       value: 0.7
       inSlope: 0
       outSlope: 0
@@ -14401,7 +14416,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 50.625
+      time: 56.25
       value: 0.35
       inSlope: 0
       outSlope: 0
@@ -14410,16 +14425,16 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 56.75
+      time: 61.5
       value: 0.45
-      inSlope: 0.035164833
-      outSlope: 0.035164833
+      inSlope: 0.04102564
+      outSlope: 0.04102564
       tangentMode: 137
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 62
+      time: 66
       value: 1.9
       inSlope: 0.09474494
       outSlope: 0.09474494
@@ -14428,7 +14443,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 70
+      time: 74
       value: 2.2
       inSlope: 0
       outSlope: 0
@@ -14572,7 +14587,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 48
+      time: 54
       value: 1
       inSlope: 0
       outSlope: 0
@@ -14581,44 +14596,44 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 51.5
+      time: 57
       value: 0.92
-      inSlope: -0.045714278
-      outSlope: -0.045714278
+      inSlope: -0.053333323
+      outSlope: -0.053333323
       tangentMode: 137
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 55
+      time: 60
       value: 0.55
-      inSlope: -0.11428572
-      outSlope: -0.11428572
+      inSlope: -0.13333334
+      outSlope: -0.13333334
       tangentMode: 137
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 57.625
+      time: 62.25
       value: 0.22
-      inSlope: -0.10158728
-      outSlope: -0.10158728
+      inSlope: -0.118518494
+      outSlope: -0.118518494
       tangentMode: 137
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 58.9375
+      time: 63.375
       value: 0.12
-      inSlope: -0.01046566
-      outSlope: -0.01046566
+      inSlope: -0.012209937
+      outSlope: -0.012209937
       tangentMode: 137
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 70
-      value: 0.08
+      time: 74
+      value: 0
       inSlope: 0
       outSlope: 0
       tangentMode: 137
@@ -14685,7 +14700,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 48
+      time: 54
       value: 12
       inSlope: 0
       outSlope: 0
@@ -14694,7 +14709,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 51.5
+      time: 57
       value: 9
       inSlope: 0
       outSlope: 0
@@ -14703,7 +14718,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 62
+      time: 66
       value: 16
       inSlope: 0
       outSlope: 0
@@ -14712,7 +14727,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 70
+      time: 74
       value: 16
       inSlope: 0
       outSlope: 0
@@ -14813,7 +14828,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 48
+      time: 54
       value: 1
       inSlope: 0
       outSlope: 0
@@ -14822,16 +14837,16 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 55
+      time: 60
       value: 0.5
-      inSlope: -0.09142857
-      outSlope: -0.09142857
+      inSlope: -0.10666666
+      outSlope: -0.10666666
       tangentMode: 137
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 58.9375
+      time: 63.375
       value: 0
       inSlope: 0
       outSlope: 0
@@ -14847,7 +14862,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 48
+      time: 54
       value: 0
       inSlope: 0
       outSlope: 0
@@ -14856,7 +14871,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 51.5
+      time: 57
       value: 1
       inSlope: 0
       outSlope: 0
@@ -14865,7 +14880,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 58.9375
+      time: 63.375
       value: 1
       inSlope: 0
       outSlope: 0
@@ -14874,7 +14889,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 62
+      time: 66
       value: 0
       inSlope: 0
       outSlope: 0
@@ -14890,7 +14905,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
-      time: 56.3125
+      time: 61.125
       value: 0
       inSlope: 0
       outSlope: 0
@@ -14899,7 +14914,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 62
+      time: 66
       value: 1
       inSlope: 0
       outSlope: 0
@@ -14908,7 +14923,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 70
+      time: 74
       value: 1
       inSlope: 0
       outSlope: 0
@@ -14951,16 +14966,16 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 48
+      time: 54
       value: 0.35
-      inSlope: -0.0187013
-      outSlope: -0.0187013
+      inSlope: -0.021818183
+      outSlope: -0.021818183
       tangentMode: 137
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 51.5
+      time: 57
       value: 0.22
       inSlope: 0
       outSlope: 0
@@ -14969,16 +14984,16 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 57.625
+      time: 62.25
       value: 0.25
-      inSlope: 0.011428572
-      outSlope: 0.011428572
+      inSlope: 0.013333335
+      outSlope: 0.013333335
       tangentMode: 137
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 62
+      time: 66
       value: 0.45
       inSlope: 0.016823707
       outSlope: 0.016823707
@@ -14987,7 +15002,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 70
+      time: 74
       value: 0.5
       inSlope: 0
       outSlope: 0
@@ -15170,7 +15185,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 48
+      time: 54
       value: 0.012
       inSlope: 0
       outSlope: 0
@@ -15179,7 +15194,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 51.5
+      time: 57
       value: 0.024
       inSlope: 0
       outSlope: 0
@@ -15188,7 +15203,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 57.625
+      time: 62.25
       value: 0.024
       inSlope: 0
       outSlope: 0
@@ -15197,7 +15212,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 62
+      time: 66
       value: 0.01
       inSlope: -0.00033647413
       outSlope: -0.00033647413
@@ -15206,7 +15221,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 70
+      time: 74
       value: 0.009
       inSlope: 0
       outSlope: 0
@@ -15239,7 +15254,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 62
+      time: 66
       value: 0.4
       inSlope: 0.004561608
       outSlope: 0.004561608
@@ -15248,7 +15263,7 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 70
+      time: 74
       value: 0.45
       inSlope: 0
       outSlope: 0
@@ -15283,7 +15298,7 @@ MonoBehaviour:
   craneLookTarget: {fileID: 1982241918}
   craneDolly: {fileID: 1801466244}
   craneStartTarget: {fileID: 788654295}
-  craneTiltStart: 63.943996
+  craneTiltStart: 67.944
   craneTiltDuration: 6.0560036
   moonAboveCenter: 14
   fireAnchor: {fileID: 1015819260}
@@ -15300,36 +15315,36 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 51.5
+      time: 57
       value: 1
       inSlope: -0
-      outSlope: -0.12857142
+      outSlope: -0.14999999
       tangentMode: 69
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 55
+      time: 60
       value: 0.55
-      inSlope: -0.12857142
-      outSlope: -0.15238096
+      inSlope: -0.14999999
+      outSlope: -0.17777778
       tangentMode: 69
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 57.625
+      time: 62.25
       value: 0.15
-      inSlope: -0.15238096
-      outSlope: -0.114285715
+      inSlope: -0.17777778
+      outSlope: -0.13333333
       tangentMode: 69
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 58.9375
+      time: 63.375
       value: 0
-      inSlope: -0.114285715
+      inSlope: -0.13333333
       outSlope: 0
       tangentMode: 69
       weightedMode: 0
@@ -15351,34 +15366,34 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 51.5
+      time: 57
       value: 1
       inSlope: -0
-      outSlope: 0.17142858
+      outSlope: 0.2
       tangentMode: 69
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 55
+      time: 60
       value: 1.6
-      inSlope: 0.17142858
-      outSlope: -0.070329666
+      inSlope: 0.2
+      outSlope: -0.08205128
       tangentMode: 69
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 60.6875
+      time: 64.875
       value: 1.2
-      inSlope: -0.070329666
-      outSlope: -0.06786509
+      inSlope: -0.08205128
+      outSlope: -0.079175934
       tangentMode: 69
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 70
+      time: 74
       value: 0.5
       inSlope: -0.07636589
       outSlope: 0
@@ -15423,7 +15438,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &606041163
 Transform:
   m_ObjectHideFlags: 0
@@ -27674,7 +27689,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1150531766}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.003173795, y: 0.9459362, z: 0.0092602065, w: 0.3242051}
+  m_LocalRotation: {x: -0.0031737909, y: 0.9459362, z: 0.009260202, w: 0.32420513}
   m_LocalPosition: {x: 174.16595, y: 0.9, z: 266.35233}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -27797,7 +27812,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1167456882}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.0038645756, y: 0.94989187, z: 0.011753235, w: 0.3123337}
+  m_LocalRotation: {x: -0.0038645777, y: 0.9498919, z: 0.011753235, w: 0.31233367}
   m_LocalPosition: {x: 174.09523, y: 0.8, z: 267.13013}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -37082,6 +37097,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Erika
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: b64f46273f032e940a7879b80983ba17, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2234995421923447144, guid: b64f46273f032e940a7879b80983ba17, type: 3}
       propertyPath: m_RenderingLayerMask
       value: 3
@@ -37186,7 +37205,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1545489789}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.008856658, y: 0.9274998, z: 0.0220188, w: 0.3730697}
+  m_LocalRotation: {x: -0.008856661, y: 0.9274998, z: 0.022018801, w: 0.37306964}
   m_LocalPosition: {x: 171.68834, y: 0.36611006, z: 266.49835}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -38481,7 +38500,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1801466242}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.048455693, y: -0.8546744, z: 0.081125304, w: 0.5104924}
+  m_LocalRotation: {x: 0.048455633, y: -0.85467446, z: 0.08112528, w: 0.5104922}
   m_LocalPosition: {x: 175.1559, y: 1.2, z: 266.77658}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -42143,7 +42162,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2082258235}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.002970022, y: 0.9410332, z: 0.008264004, w: 0.33820042}
+  m_LocalRotation: {x: -0.002970053, y: 0.9410331, z: 0.008264124, w: 0.3382004}
   m_LocalPosition: {x: 172.61032, y: 0.9, z: 267.4837}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0

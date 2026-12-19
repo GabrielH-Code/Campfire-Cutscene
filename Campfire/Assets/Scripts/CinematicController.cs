@@ -36,6 +36,15 @@ public class CinematicController : MonoBehaviour
     public Volume menuBlur;
     public float focusPullTime = 1.5f;
 
+    [Header("Menu sounds")]
+    [Tooltip("Loops played behind the title screen.")]
+    public AudioClip[] titleLoops;
+    public float[] titleVolumes;
+    [Tooltip("Loops played behind the end screen.")]
+    public AudioClip[] endLoops;
+    public float[] endVolumes;
+    public float menuSoundFade = 1.5f;
+
     [Header("Timing")]
     public float fadeInTime = 2f;
     public float fadeOutTime = 3f;
@@ -54,6 +63,8 @@ public class CinematicController : MonoBehaviour
     readonly List<Vector3> startPositions = new List<Vector3>();
     readonly List<Quaternion> startRotations = new List<Quaternion>();
     readonly List<CinemachineVirtualCameraBase> cameras = new List<CinemachineVirtualCameraBase>();
+    AudioSource[] titleSources;
+    AudioSource[] endSources;
 
     IEnumerator Start()
     {
@@ -62,6 +73,8 @@ public class CinematicController : MonoBehaviour
         director.stopped += OnCinematicFinished;
         director.Stop();
         StoreStartPoses();
+        titleSources = CreateLoopSources(titleLoops);
+        endSources = CreateLoopSources(endLoops);
         SetAlpha(fade, 1f);
         HideAll();
         if (menuBlur != null)
@@ -120,6 +133,9 @@ public class CinematicController : MonoBehaviour
         }
         if (state != State.Paused)
             FadeScreen(pauseScreen, false);
+
+        FadeLoops(titleSources, titleVolumes, state == State.Title || state == State.Loading);
+        FadeLoops(endSources, endVolumes, state == State.End);
         if (state != State.Playing && state != State.Title && controlsHint != null)
             controlsHint.alpha = 0f;
 
@@ -185,6 +201,44 @@ public class CinematicController : MonoBehaviour
     }
 
     // ---------- Internals ----------
+
+    AudioSource[] CreateLoopSources(AudioClip[] clips)
+    {
+        if (clips == null)
+            return new AudioSource[0];
+        AudioSource[] sources = new AudioSource[clips.Length];
+        for (int i = 0; i < clips.Length; i++)
+        {
+            if (clips[i] == null)
+                continue;
+            sources[i] = gameObject.AddComponent<AudioSource>();
+            sources[i].clip = clips[i];
+            sources[i].loop = true;
+            sources[i].playOnAwake = false;
+            sources[i].ignoreListenerPause = true;
+            sources[i].volume = 0f;
+        }
+        return sources;
+    }
+
+    // Fades the menu loops in or out; they keep running while the menu is visible.
+    void FadeLoops(AudioSource[] sources, float[] volumes, bool audible)
+    {
+        if (sources == null)
+            return;
+        for (int i = 0; i < sources.Length; i++)
+        {
+            AudioSource source = sources[i];
+            if (source == null)
+                continue;
+            float target = audible ? (volumes != null && i < volumes.Length ? volumes[i] : 0.3f) : 0f;
+            source.volume = Mathf.MoveTowards(source.volume, target, Time.unscaledDeltaTime / menuSoundFade);
+            if (audible && !source.isPlaying)
+                source.Play();
+            else if (!audible && source.isPlaying && source.volume <= 0f)
+                source.Stop();
+        }
+    }
 
     void StoreStartPoses()
     {

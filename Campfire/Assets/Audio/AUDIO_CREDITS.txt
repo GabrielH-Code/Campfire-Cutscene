@@ -1,0 +1,54 @@
+Last Light - Audio credits
+==========================
+
+All sounds were trimmed, faded and level-adjusted for the cinematic.
+
+Ambience
+--------
+amb_wind_trees.ogg "soft wind noise in pine trees" by jgrzinich
+                   https://freesound.org/people/jgrzinich/sounds/329805/
+                   License: CC BY-NC 4.0 (attribution required, non-commercial use only)
+amb_crickets.ogg   "Crickets, evening, Kardamyli" by surrey_film
+                   https://freesound.org/people/surrey_film/sounds/162214/
+                   License: CC0 1.0
+amb_campfire.ogg   "flames sizzling of a bonfire - FIRE" by florianreichelt
+                   https://freesound.org/people/florianreichelt/sounds/563012/
+                   License: CC0 1.0
+amb_rain.ogg       "LIGHT RAIN" by Liecio
+                   https://pixabay.com/sound-effects/nature-light-rain-109591/
+                   License: Pixabay Content License
+
+SFX
+---
+sfx_footsteps_*.ogg, sfx_step_*.ogg
+                   "FEETHmn-MCU_Footsteps, On Grass_Nicholas Judy_TDC" by designerschoice
+                   https://freesound.org/people/designerschoice/sounds/807862/
+                   License: CC BY 4.0 (attribution required)
+sfx_cloth*.ogg     "Fabric Rustle and Shuffle - Foley - Various sounds" by khenshom
+                   https://freesound.org/people/khenshom/sounds/527698/
+                   License: CC0 1.0
+sfx_wood.ogg       "Breaking Twigs" by L.i.Z.e.L.l.E_+
+                   https://freesound.org/people/L.i.Z.e.L.l.E_+/sounds/707868/
+                   License: CC0 1.0
+sfx_match.ogg      "Match strike 03" by scalywhale
+                   https://freesound.org/people/scalywhale/sounds/423811/
+                   License: CC0 1.0
+sfx_ignite.ogg     "Bonfire Being Lit" by samararaine
+                   https://freesound.org/people/samararaine/sounds/186374/
+                   License: CC0 1.0
+sfx_fire_hiss.ogg  "Water Poured onto a Burning Fireplace - Hissing Steam and Sizzling Embers" by bassimat
+                   https://freesound.org/people/bassimat/sounds/870180/
+                   License: CC0 1.0
+sfx_thunder.ogg    "Thunder Claps, Constant, Strikes, Storm, Birds, Rumble Distant" by PNMCarrieRailfan
+                   https://freesound.org/people/PNMCarrieRailfan/sounds/681516/
+                   License: CC BY-NC 4.0 (attribution required, non-commercial use only)
+sfx_owl_1.ogg,
+sfx_owl_2.ogg      "Owl-3" by SyntaxSeed
+                   https://freesound.org/people/SyntaxSeed/sounds/871239/
+                   License: CC0 1.0
+
+Music
+-----
+mus_end.ogg        "Sad Piano" by leberch (Pixabay, ID 628076)
+                   https://pixabay.com/music/
+                   License: Pixabay Content License
