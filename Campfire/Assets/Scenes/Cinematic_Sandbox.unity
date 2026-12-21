@@ -3716,7 +3716,7 @@ Transform:
   m_GameObject: {fileID: 160681111}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 172.5674, y: 1, z: 265.39938}
+  m_LocalPosition: {x: 172.7776, y: 1, z: 265.52982}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3890,6 +3890,85 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 161354330}
+  m_CullTransparentMesh: 1
+--- !u!1 &168482523
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 168482524}
+  - component: {fileID: 168482526}
+  - component: {fileID: 168482525}
+  m_Layer: 0
+  m_Name: SoundCredits
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &168482524
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 168482523}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1211021181}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: 175}
+  m_SizeDelta: {x: 1700, y: 32}
+  m_Pivot: {x: 0.5, y: 0}
+--- !u!114 &168482525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 168482523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.94, g: 0.86, b: 0.75, a: 0.55}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: d703f0f9aa3910d48998604ae50f80f2, type: 3}
+    m_FontSize: 16
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 40
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 1
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: "Sounds by jgrzinich, designerschoice, PNMCarrieRailfan and others (freesound.org, Pixabay) \xB7 full list in AUDIO_CREDITS.txt"
+--- !u!222 &168482526
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 168482523}
   m_CullTransparentMesh: 1
 --- !u!1 &168587483
 GameObject:
@@ -14372,7 +14451,7 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.3
+      value: 0.21000001
       inSlope: 0
       outSlope: 0
       tangentMode: 137
@@ -14381,25 +14460,25 @@ MonoBehaviour:
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 12
-      value: 0.4
-      inSlope: 0.016666668
-      outSlope: 0.016666668
+      value: 0.28
+      inSlope: 0.011666667
+      outSlope: 0.011666667
       tangentMode: 137
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 18
-      value: 0.6
-      inSlope: 0.03333333
-      outSlope: 0.03333333
+      value: 0.42000002
+      inSlope: 0.023333332
+      outSlope: 0.023333332
       tangentMode: 137
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 21
-      value: 0.7
+      value: 0.48999998
       inSlope: 0
       outSlope: 0
       tangentMode: 137
@@ -14408,7 +14487,7 @@ MonoBehaviour:
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 54
-      value: 0.7
+      value: 0.48999998
       inSlope: 0
       outSlope: 0
       tangentMode: 137
@@ -14417,7 +14496,7 @@ MonoBehaviour:
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 56.25
-      value: 0.35
+      value: 0.24499999
       inSlope: 0
       outSlope: 0
       tangentMode: 137
@@ -14426,25 +14505,25 @@ MonoBehaviour:
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 61.5
-      value: 0.45
-      inSlope: 0.04102564
-      outSlope: 0.04102564
+      value: 0.315
+      inSlope: 0.028717946
+      outSlope: 0.028717946
       tangentMode: 137
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 66
-      value: 1.9
-      inSlope: 0.09474494
-      outSlope: 0.09474494
+      value: 1.2
+      inSlope: 0.06632146
+      outSlope: 0.06632146
       tangentMode: 137
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 74
-      value: 2.2
+      value: 1.4
       inSlope: 0
       outSlope: 0
       tangentMode: 137
@@ -14489,7 +14568,7 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 1.5
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 137
@@ -14498,7 +14577,7 @@ MonoBehaviour:
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 8
-      value: 1.1
+      value: 0.75
       inSlope: -0.0625
       outSlope: -0.0625
       tangentMode: 137
@@ -14507,7 +14586,7 @@ MonoBehaviour:
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 16
-      value: 0.5
+      value: 0.35
       inSlope: -0.08461539
       outSlope: -0.08461539
       tangentMode: 137
@@ -14644,7 +14723,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   fireKeyIntensity: 5
-  fireSpillIntensity: 15
+  fireSpillIntensity: 12
   fireColor:
     serializedVersion: 2
     key0: {r: 1, g: 0.32, b: 0.1, a: 1}
@@ -14922,7 +15001,7 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 1.1
+      value: 0.8
       inSlope: 0
       outSlope: 0
       tangentMode: 137
@@ -14931,7 +15010,7 @@ MonoBehaviour:
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 18
-      value: 0.65
+      value: 0.5
       inSlope: -0.023333335
       outSlope: -0.023333335
       tangentMode: 137
@@ -14976,7 +15055,7 @@ MonoBehaviour:
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 66
-      value: 0.45
+      value: 0.32
       inSlope: 0.016823707
       outSlope: 0.016823707
       tangentMode: 137
@@ -14985,7 +15064,7 @@ MonoBehaviour:
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 74
-      value: 0.5
+      value: 0.35
       inSlope: 0
       outSlope: 0
       tangentMode: 137
@@ -15965,7 +16044,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 613830958}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.0029700242, y: 0.9410331, z: 0.008264009, w: 0.33820045}
+  m_LocalRotation: {x: -0.002970021, y: 0.9410332, z: 0.0082640005, w: 0.33820033}
   m_LocalPosition: {x: 172.61032, y: 0.9, z: 267.4837}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -24472,7 +24551,7 @@ Light:
   serializedVersion: 13
   m_Type: 1
   m_Color: {r: 0.62, g: 0.72, b: 0.98, a: 1}
-  m_Intensity: 0.3
+  m_Intensity: 0.21000001
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -28184,6 +28263,7 @@ RectTransform:
   - {fileID: 85627968}
   - {fileID: 507466231}
   - {fileID: 1689998656}
+  - {fileID: 168482524}
   m_Father: {fileID: 235718732}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -38401,7 +38481,7 @@ Light:
   serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 0.62, b: 0.45, a: 1}
-  m_Intensity: 1.5
+  m_Intensity: 1
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -42144,7 +42224,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2082258235}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.002970022, y: 0.9410332, z: 0.008264001, w: 0.33820042}
+  m_LocalRotation: {x: -0.002970025, y: 0.9410332, z: 0.00826401, w: 0.33820042}
   m_LocalPosition: {x: 172.61032, y: 0.9, z: 267.4837}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
