@@ -40,5 +40,10 @@ public class CampfireFlicker : MonoBehaviour
 
         // Smoothly adjust light intensity
         fireLight.intensity = Mathf.Lerp(minIntensity, maxIntensity, noise);
+
+        // Let the light source drift slightly around its start position
+        float offsetX = Mathf.PerlinNoise(randomOffset + 10f, Time.time * flickerSpeed * 0.5f) - 0.5f;
+        float offsetZ = Mathf.PerlinNoise(randomOffset + 20f, Time.time * flickerSpeed * 0.5f) - 0.5f;
+        transform.localPosition = initialPosition + new Vector3(offsetX, 0f, offsetZ) * (2f * positionJitter);
     }
 }

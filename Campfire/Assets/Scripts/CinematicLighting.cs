@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 // All lighting of "Last Light", driven by the Timeline time so scrubbing, playback and replay look identical.
 //
 // Story arc: blue-hour dusk (0-20 s) slowly turning into night -> warm campfire inside a cold blue forest
-// (21-37 s) -> rain, the fire dies (37-50 s) -> clear, silver moonlight (50 s - end).
+// (21-54 s, Erika falls asleep at about 51 s) -> rain, the fire dies (54-63 s) -> clear, silver moonlight (66 s - end).
 //
 // Lights owned by the cinematic scene (always applied, also while editing):
 //   Moon        main directional light, cold, soft shadows; also drawn as the moon disc by the procedural sky
@@ -21,8 +21,8 @@ using UnityEngine.SceneManagement;
 //
 // The environment scene (Campfire) is overridden at runtime only: its directional light is switched off and
 // ambient light, fog, sky and reflections follow the story. In the editor this happens only while
-// "Tools/Cinematic/Preview Lighting In Editor" is on, and the original values are restored before any save,
-// so the environment scene file is never changed.
+// PreviewEnvironmentInEditor is true; otherwise the original values are restored every frame,
+// so the environment scene file keeps its own values.
 [ExecuteAlways]
 public class CinematicLighting : MonoBehaviour
 {
@@ -92,7 +92,7 @@ public class CinematicLighting : MonoBehaviour
     public AnimationCurve fogDensity = AnimationCurve.Constant(0f, 1f, 0.015f);
     public AnimationCurve reflectionIntensity = AnimationCurve.Constant(0f, 1f, 0.3f);
 
-    // Editor-only switch (set by the editor menu); in play mode the environment is always overridden
+    // Editor-only switch for previewing the environment overrides; in play mode the environment is always overridden
     public static bool PreviewEnvironmentInEditor;
     static readonly List<CinematicLighting> active = new List<CinematicLighting>();
 
@@ -353,11 +353,5 @@ public class CinematicLighting : MonoBehaviour
         RenderSettings.sun = saved.sun;
         RenderSettings.reflectionIntensity = saved.reflectionIntensity;
         saved = null;
-    }
-
-    public static void RestoreAll()
-    {
-        foreach (CinematicLighting lighting in active)
-            lighting.RestoreEnvironment();
     }
 }

@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Cinematic_Sandbox.unity
+    path: Assets/Scenes/LastLight.unity
     guid: 5683e7506a28f8c4f8158cf4594e89ab
   - enabled: 1
     path: Assets/Scenes/Campfire.unity

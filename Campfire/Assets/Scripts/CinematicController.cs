@@ -70,6 +70,11 @@ public class CinematicController : MonoBehaviour
     {
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
+        if (director == null || director.playableAsset == null)
+        {
+            Debug.LogError("CinematicController: no PlayableDirector with a Timeline assigned.");
+            yield break;
+        }
         director.stopped += OnCinematicFinished;
         director.Stop();
         StoreStartPoses();
@@ -86,6 +91,11 @@ public class CinematicController : MonoBehaviour
         {
             yield return SceneManager.LoadSceneAsync(environmentScene, LoadSceneMode.Additive);
             environment = SceneManager.GetSceneByName(environmentScene);
+        }
+        if (!environment.isLoaded)
+        {
+            Debug.LogError("CinematicController: environment scene '" + environmentScene + "' could not be loaded. Is it in the build profile?");
+            yield break;
         }
         // Lighting, fog and skybox come from the active scene
         SceneManager.SetActiveScene(environment);
@@ -345,5 +355,6 @@ public class CinematicController : MonoBehaviour
         if (director != null)
             director.stopped -= OnCinematicFinished;
         Time.timeScale = 1f;
+        AudioListener.pause = false;
     }
 }
