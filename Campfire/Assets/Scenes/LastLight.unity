@@ -15359,8 +15359,8 @@ MonoBehaviour:
   craneLookTarget: {fileID: 1982241918}
   craneDolly: {fileID: 1801466244}
   craneStartTarget: {fileID: 788654295}
-  craneTiltStart: 67.944
-  craneTiltDuration: 6.0560036
+  craneTiltStart: 64
+  craneTiltDuration: 7
   moonAboveCenter: 14
   fireAnchor: {fileID: 1015819260}
   fireStrength:

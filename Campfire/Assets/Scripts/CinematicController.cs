@@ -53,6 +53,16 @@ public class CinematicController : MonoBehaviour
     public float endBlackHold = 2f;
 
     const string MutedKey = "LastLight.Muted";
+
+    // Survives the scene reload: true = skip the title screen and start the film right away
+    static bool playAfterReload;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatics()
+    {
+        playAfterReload = false;
+    }
+
     State state = State.Loading;
     float toastTimer;
     float stateTime;
@@ -100,7 +110,19 @@ public class CinematicController : MonoBehaviour
         // Lighting, fog and skybox come from the active scene
         SceneManager.SetActiveScene(environment);
 
-        ShowTitle();
+        if (playAfterReload)
+        {
+            // Give the first camera two frames to settle behind the black screen
+            ShowFirstFrame();
+            yield return null;
+            yield return null;
+            playAfterReload = false;
+            Begin();
+        }
+        else
+        {
+            ShowTitle();
+        }
     }
 
     void Update()
@@ -144,7 +166,7 @@ public class CinematicController : MonoBehaviour
         if (state != State.Paused)
             FadeScreen(pauseScreen, false);
 
-        FadeLoops(titleSources, titleVolumes, state == State.Title || state == State.Loading);
+        FadeLoops(titleSources, titleVolumes, state == State.Title || (state == State.Loading && !playAfterReload));
         FadeLoops(endSources, endVolumes, state == State.End);
         if (state != State.Playing && state != State.Title && controlsHint != null)
             controlsHint.alpha = 0f;
@@ -169,6 +191,11 @@ public class CinematicController : MonoBehaviour
 
     public void Begin()
     {
+        if (state == State.End)
+        {
+            Reload(true); // "Watch Again"
+            return;
+        }
         Time.timeScale = 1f;
         AudioListener.pause = false;
         director.Stop();
@@ -188,16 +215,12 @@ public class CinematicController : MonoBehaviour
 
     public void Restart()
     {
-        director.Stop();
-        Begin();
+        Reload(true);
     }
 
     public void ReturnToTitle()
     {
-        Time.timeScale = 1f;
-        AudioListener.pause = false;
-        director.Stop();
-        ShowTitle();
+        Reload(false);
     }
 
     public void ToggleSound()
@@ -211,6 +234,31 @@ public class CinematicController : MonoBehaviour
     }
 
     // ---------- Internals ----------
+
+    // Reloads the scenes, so cameras, characters and particles start every playback in the same state.
+    void Reload(bool playImmediately)
+    {
+        if (state == State.Loading)
+            return;
+        state = State.Loading;
+        playAfterReload = playImmediately;
+        Time.timeScale = 1f;
+        director.Stop();
+        AudioListener.pause = false;
+        SetAlpha(fade, 1f);
+        StartCoroutine(FadeOutAndReload());
+    }
+
+    IEnumerator FadeOutAndReload()
+    {
+        // Let the menu and the end music fade out before the scene is replaced
+        for (float t = 0f; t < menuSoundFade; t += Time.unscaledDeltaTime)
+        {
+            FadeScreen(endScreen, false);
+            yield return null;
+        }
+        SceneManager.LoadScene(gameObject.scene.name);
+    }
 
     AudioSource[] CreateLoopSources(AudioClip[] clips)
     {
@@ -280,11 +328,16 @@ public class CinematicController : MonoBehaviour
         }
     }
 
-    void ShowTitle()
+    void ShowFirstFrame()
     {
         RestoreStartPoses();
         director.time = 0;
         director.Evaluate();
+    }
+
+    void ShowTitle()
+    {
+        ShowFirstFrame();
         EnterState(State.Title, titleFirst);
     }
 
